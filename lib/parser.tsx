@@ -44,7 +44,7 @@ export function parseja(continguts: string[]) {
     let tipus: tipusBloc | undefined = undefined;
     if (linea.length == 0) tipus = "buida";
     else if (linea.startsWith("%")) {
-      //LINEA DE CONFIGURACIÓ - DE MOMENT NO LES EMPRO
+      //LINEA DE CONFIGURACIÓ - DE MOMENT NO LES EMPRO MASSA
       const pos = linea.indexOf("=");
       const spl = [linea.slice(1, pos), linea.slice(pos + 1)];
       if (spl.length != 2) continue;

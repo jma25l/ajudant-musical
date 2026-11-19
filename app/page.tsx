@@ -36,12 +36,12 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center py-32 px-16 bg-white dark:bg-black sm:items-start">
         <div>
-          <a href="acordari" className="btn cA">
+          <Link href="acordari" className="btn cA">
             Catàleg d'acords
-          </a>
-          <a href="visor" className="btn cA">
+          </Link>
+          <Link href="visor" className="btn cA">
             Visor "lliure"
-          </a>
+          </Link>
 
           <select onChange={(x) => setFiltreAutor(x.target.value)}>
             <option value=""> Sense filtre</option>
