@@ -8,7 +8,6 @@ coneguts:
   Am:
     ukelele: [2, 0, 0, 0]
   Am7:
-    #estat: 1
     ukelele: [0, 0, 0, 0]
   B:
     ukelele: [4, 3, 2, 2]
@@ -16,8 +15,10 @@ coneguts:
     ukelele: [4, 3, 2, 0]
   Bm:
     ukelele: [4, 2, 2, 2]
+  Bm7:
+    ukelele: [2, 2, 2, 2]
+    ukelele_alt: [0, 2, 0, 2]
   C:
-    #estat: 1
     ukelele: [0, 0, 0, 3]
   C#:
     ukelele: [1, 1, 1, 4]
