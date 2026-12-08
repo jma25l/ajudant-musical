@@ -33,7 +33,9 @@ export function parseja(continguts: string[]) {
   let sortida: BlocRenderAcords[] = [];
   let currentBloc: BlocRenderAcords[] = [];
   let llistaAcords = new Set<string>();
-  let extra: { [k: string]: string } = {};
+  let extra: { [k: string]: string|undefined } = {
+    "europea": undefined
+  };
   let intro = true;
   for (let i = 0; i < continguts.length; i++) {
     let linea = continguts[i];
@@ -58,7 +60,7 @@ export function parseja(continguts: string[]) {
     else if (linea.startsWith("https://")) [tipus, linea] = procesaLink(linea);
     else if (linea.startsWith("//")) tipus = "comentari";
     else {
-      const ac = sonAcords(linea);
+      const ac = sonAcords(linea, extra["europea"] != undefined);
       if (ac.size) {
         tipus = "acords";
         llistaAcords = llistaAcords.union(ac);
@@ -88,7 +90,7 @@ export function parseja(continguts: string[]) {
   return { sortida, capçalera, llistaAcords, extra };
 }
 
-function sonAcords(linea: string): Set<string> {
+function sonAcords(linea: string, europea:boolean=false): Set<string> {
   const split = linea.split(/[\s\/]/g).filter((x) => x);
   if (split.length == 0) return new Set<string>(); //Crec que això donarà menys problemes
   let ac = new Set<string>();
@@ -98,8 +100,10 @@ function sonAcords(linea: string): Set<string> {
       //sep = true; // He trencat que amagar acords deixi aquestes línies
       continue;
     }
-    let y = testAcords(x);
-    if (y) ac.add(y);
+    let y = testAcords(x, europea);
+    if (y) {
+      ac.add(y);
+    }
     else return new Set<string>();
   }
 
