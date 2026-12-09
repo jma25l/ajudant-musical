@@ -28,7 +28,7 @@ export default function AcordsCanco(props: AcordsProps) {
   } = parseja(props.lletra.split("\n"));
 
   const [transposicio, setTransposicio] = useState<number>(
-    parseInt(extra.transp_defecte) || 0,
+    extra.transp_defecte?parseInt(extra.transp_defecte):0,
   );
   const [nomesLletra, setNomesLletra] = useState<boolean>(false);
   const [simplifica, setSimplifica] = useState<boolean>(true); //TODO: Fer que realment es pugui act/desact
@@ -103,25 +103,15 @@ export default function AcordsCanco(props: AcordsProps) {
         </div>
       </div>
       {!capçalera ? (
-        <>
-          <div
-            className="flex-wrap"
-            style={{
-              justifyContent: "space-around",
-              display: nomesLletra ? "none" : "flex",
-            }}
-          >
-            {Array.from(llistaAcords).map((x) => (
-              <FitxaAcord
-                acord={x}
-                key={x}
-                coneguts={coneguts}
-                transposa={transposicio}
-                simplifica={simplifica}
-              />
-            ))}
-          </div>
-        </>
+        <Capçalera
+          llista={llistaAcords}
+          transposicio={transposicio}
+          coneguts={coneguts}
+          nomesLletra={nomesLletra}
+          visiblePopup={visiblePopup}
+          visiblePopupPos={visiblePopupPos}
+          simplifica={simplifica}
+        />
       ) : (
         <></>
       )}
@@ -158,6 +148,7 @@ export default function AcordsCanco(props: AcordsProps) {
               visiblePopupPos: visiblePopupPos,
               simplifica: simplifica,
               llistaAcords: llistaAcords,
+              extra: extra
             }}
           />
         ))}
@@ -175,6 +166,7 @@ interface BlocAcordsData {
   visiblePopupPos: DOMRect | null;
   simplifica: boolean;
   llistaAcords: Set<string>;
+  extra:  { [k: string]: string|undefined };
 }
 
 interface BlocAcordsProps {
@@ -196,11 +188,12 @@ function BlocAcords(props: BlocAcordsProps) {
         <span>
           {node.continguts.split(/[/\s]/g).map((x, i) => {
             if (x.length == 0) return " ";
-            else if (testAcords(x))
+            const y = testAcords(x, props.data.extra["europea"]!=undefined);
+            if (y)
               return (
                 <Acord
                   key={i}
-                  original={x}
+                  original={y}
                   transposicio={transposicio}
                   setVisiblePopup={props.data.setVisiblePopup}
                   coneguts={props.data.coneguts}

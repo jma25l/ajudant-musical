@@ -15,6 +15,21 @@ export const fonamentals = [
   "B",
 ];
 
+export const fonamentalsEU = [
+  "DO",
+  "DO#",
+  "RE",
+  "RE#",
+  "MI",
+  "FA",
+  "FA#",
+  "SOL",
+  "SOL#",
+  "LA",
+  "LA#",
+  "SI",
+];
+
 //Pre: ac: Un acord, amb les floritures que necessiti
 //Post: L'índex de la seva fonamental d'acord amb la llista de dalt
 export function getFonamental(original: string): number {
@@ -42,7 +57,6 @@ export function getFonamental(original: string): number {
       fonamental = 11;
       break;
   }
-  console.log(original, fonamental)
   return fonamental;
 }
 
@@ -71,6 +85,9 @@ const notes = "([A-G])",
   chords = "(m|maj|min|sus|add){0,1}",
   suspends = "\\d{0,2}"; //Entre 1 i dos dígits.
 
+
+// In: Una string que podria ser un acord i el típus de notació emprada 
+// Out: L'acord estandaritzat o false si no és un acord
 export function testAcords(x: string, europea:boolean = false): string | false {
   const regex = new RegExp(
     "^" + (europea?notesEU:notes) + accidentals + chords + suspends + "$",
@@ -79,8 +96,6 @@ export function testAcords(x: string, europea:boolean = false): string | false {
 
   const b = [... x.matchAll(regex)][0]
   if (b === undefined) return false;
-  //if (!x.includes("b")) return x;
-  console.log(b[1].toString(), "x")
   let fon = (europea?getFonamentalEU(x):getFonamental(b[1].toString()));
   let k = 0;
   switch(b[2]?.toString() || ''){

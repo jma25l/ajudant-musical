@@ -23,6 +23,9 @@ export function Capçalera(props: CapçaleraProps) {
     simplifica,
   } = props;
 
+  console.log("HOLA")
+  console.log(Array.from(llista))
+
   return (
     <>
       <div
