@@ -23,9 +23,6 @@ export function Capçalera(props: CapçaleraProps) {
     simplifica,
   } = props;
 
-  console.log("HOLA")
-  console.log(Array.from(llista))
-
   return (
     <>
       <div
@@ -35,7 +32,7 @@ export function Capçalera(props: CapçaleraProps) {
           display: nomesLletra ? "none" : "flex",
         }}
       >
-        {Array.from(llista).map((x) => (
+        {[...llista].map((x) => (
           <FitxaAcord
             acord={x}
             key={x}

@@ -27,6 +27,7 @@ export default function AcordsCanco(props: AcordsProps) {
     extra,
   } = parseja(props.lletra.split("\n"));
 
+
   const [transposicio, setTransposicio] = useState<number>(
     extra.transp_defecte?parseInt(extra.transp_defecte):0,
   );
@@ -258,7 +259,7 @@ function Acord(props: AcordProps) {
   const modificadors = original.replace(/^[A-G](#|b)?/, "");
 
   // MOLT BRUT
-  const fonamental = getFonamental(original);
+  const fonamental = getFonamental(original[0]);
   const f = fonamentals[(fonamental + transposicio + 12) % 12];
   let acDisplay = f.slice(0, 1) + (f.length == 2 ? "#" : "") + modificadors;
 

@@ -34,6 +34,7 @@ test("Comprovar acords majors i menors en europea",
         for (let i = 0; i<fonamentals.length; i++) {
             expect(testAcords(fonamentalsEU[i]) == fonamentals[i])
             expect(testAcords(fonamentalsEU[i]+"m") == fonamentals[i]+"m")
+            expect(testAcords(fonamentalsEU[i]+"7") == fonamentals[i]+"7")
         }
     }
 )

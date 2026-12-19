@@ -64,6 +64,7 @@ export function parseja(continguts: string[]) {
       if (ac.size) {
         tipus = "acords";
         llistaAcords = llistaAcords.union(ac);
+
       } else tipus = "lletra";
     }
 
@@ -106,7 +107,6 @@ function sonAcords(linea: string, europea:boolean=false): Set<string> {
     }
     else return new Set<string>();
   }
-
   return ac;
 }
 
