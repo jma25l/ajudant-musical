@@ -11,6 +11,7 @@ jobs:
 
       # Compilar
       - run: bun install
+      - run: bun test --bail
       - run: bun run release
 
       # Generar la carpeta

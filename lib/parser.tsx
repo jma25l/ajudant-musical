@@ -33,8 +33,8 @@ export function parseja(continguts: string[]) {
   let sortida: BlocRenderAcords[] = [];
   let currentBloc: BlocRenderAcords[] = [];
   let llistaAcords = new Set<string>();
-  let extra: { [k: string]: string|undefined } = {
-    "europea": undefined
+  let extra: { [k: string]: string | undefined } = {
+    europea: undefined,
   };
   let intro = true;
   for (let i = 0; i < continguts.length; i++) {
@@ -64,7 +64,6 @@ export function parseja(continguts: string[]) {
       if (ac.size) {
         tipus = "acords";
         llistaAcords = llistaAcords.union(ac);
-
       } else tipus = "lletra";
     }
 
@@ -91,7 +90,7 @@ export function parseja(continguts: string[]) {
   return { sortida, capçalera, llistaAcords, extra };
 }
 
-function sonAcords(linea: string, europea:boolean=false): Set<string> {
+function sonAcords(linea: string, europea: boolean = false): Set<string> {
   const split = linea.split(/[\s\/]/g).filter((x) => x);
   if (split.length == 0) return new Set<string>(); //Crec que això donarà menys problemes
   let ac = new Set<string>();
@@ -104,8 +103,7 @@ function sonAcords(linea: string, europea:boolean=false): Set<string> {
     let y = testAcords(x, europea);
     if (y) {
       ac.add(y);
-    }
-    else return new Set<string>();
+    } else return new Set<string>();
   }
   return ac;
 }

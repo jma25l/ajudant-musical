@@ -27,9 +27,8 @@ export default function AcordsCanco(props: AcordsProps) {
     extra,
   } = parseja(props.lletra.split("\n"));
 
-
   const [transposicio, setTransposicio] = useState<number>(
-    extra.transp_defecte?parseInt(extra.transp_defecte):0,
+    extra.transp_defecte ? parseInt(extra.transp_defecte) : 0,
   );
   const [nomesLletra, setNomesLletra] = useState<boolean>(false);
   const [simplifica, setSimplifica] = useState<boolean>(true); //TODO: Fer que realment es pugui act/desact
@@ -149,7 +148,7 @@ export default function AcordsCanco(props: AcordsProps) {
               visiblePopupPos: visiblePopupPos,
               simplifica: simplifica,
               llistaAcords: llistaAcords,
-              extra: extra
+              extra: extra,
             }}
           />
         ))}
@@ -167,7 +166,7 @@ interface BlocAcordsData {
   visiblePopupPos: DOMRect | null;
   simplifica: boolean;
   llistaAcords: Set<string>;
-  extra:  { [k: string]: string|undefined };
+  extra: { [k: string]: string | undefined };
 }
 
 interface BlocAcordsProps {
@@ -189,7 +188,7 @@ function BlocAcords(props: BlocAcordsProps) {
         <span>
           {node.continguts.split(/[/\s]/g).map((x, i) => {
             if (x.length == 0) return " ";
-            const y = testAcords(x, props.data.extra["europea"]!=undefined);
+            const y = testAcords(x, props.data.extra["europea"] != undefined);
             if (y)
               return (
                 <Acord

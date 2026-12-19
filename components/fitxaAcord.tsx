@@ -17,11 +17,10 @@ export function FitxaAcord(props: FitxaAcordProps) {
   const { acord } = props;
   const transposa = props.transposa ?? 0;
   const modificadors = acord.replace(/^[A-G](#|b)?/, "");
-  if(acord.trim() == "") return <></>; // No hauria d'arribar aqui. 
-
+  if (acord.trim() == "") return <></>; // No hauria d'arribar aqui.
 
   // MOLT BRUT
-  console.log(acord, "ac", acord[0])
+  console.log(acord, "ac", acord[0]);
   const fonamental = getFonamental(acord[0]);
 
   const f = fonamentals[(fonamental + transposa + 24) % 12];
