@@ -258,7 +258,9 @@ function Acord(props: AcordProps) {
   const modificadors = original.replace(/^[A-G](#|b)?/, "");
 
   // MOLT BRUT
-  const fonamental = getFonamental(original[0]);
+  const transcrit = testAcords(original);
+  if(transcrit == false) return <></>
+  const fonamental = getFonamental(transcrit);
   const f = fonamentals[(fonamental + transposicio + 12) % 12];
   let acDisplay = f.slice(0, 1) + (f.length == 2 ? "#" : "") + modificadors;
 

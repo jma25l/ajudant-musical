@@ -33,23 +33,20 @@ export const fonamentalsEU = [
 //Pre: ac: Un acord, amb les floritures que necessiti
 //Post: L'índex de la seva fonamental d'acord amb la llista de dalt
 export function getFonamental(original: string): number {
-  switch (original) {
-    case "C":
-      return 0;
-    case "D":
-      return 2;
-    case "E":
-      return 4;
-    case "F":
-      return 5;
-    case "G":
-      return 7;
-    case "A":
-      return 9;
-    case "B":
-      return 11;
+  let r = -1
+  switch (original[0]) {
+    case "C": r = 0; break
+    case "D": r = 2; break
+    case "E": r = 4; break
+    case "F": r = 5; break
+    case "G": r = 7; break
+    case "A": r = 9; break
+    case "B": r = 11; break;
+    default: throw new Error("Fonamental desconeguda " + original)
   }
-  throw new Error("Fonamental desconeguda " + original);
+  if((original[1] || "") == '#') r++;
+  if((original[1] || "") == 'b') r--;
+  return r
 }
 export function getFonamentalEU(original: string): number {
   let fonamental = -1;
