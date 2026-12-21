@@ -20,8 +20,8 @@ jobs:
       - run: cp -r .next/static built/.next/static
       - run: cp -r data built/
       - run: cp -r public built/
-      - run: bun compile server.js
-        working-directory: ./built
+      #- run: bun compile server.js
+      #  working-directory: ./built
 
       # Pujar el zip
       - run: tar -cvf ../built.tar .
