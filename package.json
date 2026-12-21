@@ -10,8 +10,7 @@
     "lint": "eslint",
     "pylint": "mypy scripts",
     "knip": "knip",
-    "release": "MODE=RELEASE next build",
-    "prettier": "prettier . --write"
+    "release": "MODE=RELEASE next build"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -28,7 +27,6 @@
     "eslint": "10.9.1",
     "eslint-config-next": "16.3.3",
     "knip": "^6.45.1",
-    "prettier": "3.9.6",
     "sass": "^1.108.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"

@@ -259,7 +259,7 @@ function Acord(props: AcordProps) {
 
   // MOLT BRUT
   const transcrit = testAcords(original);
-  if(transcrit == false) return <></>
+  if (transcrit == false) return <></>;
   const fonamental = getFonamental(transcrit);
   const f = fonamentals[(fonamental + transposicio + 12) % 12];
   let acDisplay = f.slice(0, 1) + (f.length == 2 ? "#" : "") + modificadors;
