@@ -4,14 +4,15 @@ import { useEffect } from "react";
 interface accioTeclatProps {
   tecla: string; // Potser ho podria millorar
   premuda: () => boolean | void; //Mantenir la opció de preventsDefault, si la vull
+  prevent?: boolean;
 }
 
-export function useAccioTeclat({ tecla, premuda }: accioTeclatProps) {
+export function useAccioTeclat({ tecla, premuda, prevent }: accioTeclatProps) {
   useEffect(() => {
     function keyDownHandler(e: globalThis.KeyboardEvent) {
       //console.log(e.key);
       if (e.key == tecla) {
-        if (premuda()) e.preventDefault();
+        if (premuda() || prevent) e.preventDefault();
       }
     }
     document.addEventListener("keydown", keyDownHandler);

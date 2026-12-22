@@ -43,10 +43,12 @@ export default function AcordsCanco(props: AcordsProps) {
   useAccioTeclat({
     tecla: "ArrowLeft",
     premuda: () => preSetTransposicio(transposicio - 1),
+    prevent: true,
   });
   useAccioTeclat({
     tecla: "ArrowRight",
     premuda: () => preSetTransposicio(transposicio + 1),
+    prevent: true,
   });
 
   function defvisiblePopup(str: string | null, visiblePopupPos: DOMRect) {
