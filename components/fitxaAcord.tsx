@@ -20,7 +20,7 @@ export function FitxaAcord(props: FitxaAcordProps) {
   if (acord.trim() == "") return <></>; // No hauria d'arribar aqui.
 
   // MOLT BRUT
-  const fonamental = getFonamental(acord[0]);
+  const fonamental = getFonamental(acord);
 
   const f = fonamentals[(fonamental + transposa + 24) % 12];
 
